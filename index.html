@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>그린 코스모스</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1><a href="index.html">🪐 그린 코스모스</a></h1>
+    <nav>
+      <a href="index.html" class="active">홈</a>
+      <a href="solar.html">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="index.html#topics">우주 탐구</a>
+      <a href="index.html#news">우주 소식</a>
+      <a href="index.html#quiz">우주 퀴즈</a>
+    </nav>
+  </header>
+
+  <div class="hero" id="home">
+    <div class="planet"></div>
+    <h2>우주를 여행하는 과학 이야기</h2>
+    <p>태양계부터 은하, 블랙홀까지 우주과학을 쉽고 재미있게 만나요.</p>
+  </div>
+
+  <div class="layout">
+
+    <!-- 본문 -->
+    <main>
+      <h2 id="topics">🔭 우주 탐구</h2>
+      <div class="cards">
+        <a class="card" href="solar.html">
+          <div class="icon">☀️</div>
+          <h3>태양계</h3>
+          <p>태양과 여덟 개의 행성, 위성과 소행성 이야기</p>
+          <span class="more">자세히 보기 →</span>
+        </a>
+        <div class="card">
+          <div class="icon">⭐</div>
+          <h3>별의 일생</h3>
+          <p>별은 어떻게 태어나고, 빛나고, 사라질까요?</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌌</div>
+          <h3>은하와 우주</h3>
+          <p>우리은하와 수천억 개의 은하, 팽창하는 우주</p>
+        </div>
+        <div class="card">
+          <div class="icon">🕳️</div>
+          <h3>블랙홀</h3>
+          <p>빛조차 빠져나올 수 없는 신비한 천체</p>
+        </div>
+        <div class="card">
+          <div class="icon">🚀</div>
+          <h3>우주 탐사</h3>
+          <p>로켓, 인공위성, 탐사선이 알려 준 우주</p>
+        </div>
+        <div class="card">
+          <div class="icon">👽</div>
+          <h3>외계 생명</h3>
+          <p>지구 밖에도 생명이 있을까요?</p>
+        </div>
+      </div>
+
+      <h2 id="news">📡 우주 소식</h2>
+      <ul class="news">
+        <li><span class="date">12.03</span>여기에 첫 번째 소식 제목을 적어 주세요</li>
+        <li><span class="date">11.28</span>여기에 두 번째 소식 제목을 적어 주세요</li>
+        <li><span class="date">11.20</span>여기에 세 번째 소식 제목을 적어 주세요</li>
+      </ul>
+    </main>
+
+    <!-- 오른쪽 사이드바: 문제 카드 -->
+    <aside id="quiz">
+      <h2>🧩 오늘의 우주 퀴즈</h2>
+      <div class="quiz-list" data-quiz="홈"><p class="quiz-msg">문제를 불러오는 중…</p></div>
+    </aside>
+
+  </div>
+
+  <footer>
+    <p>© 2026 그린 코스모스 · 우주과학 탐구 홈페이지</p>
+  </footer>
+
+  <script src="data/quiz.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>

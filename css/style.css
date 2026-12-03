@@ -1,0 +1,621 @@
+/* =========================================
+   그린 코스모스 - 공통 스타일
+   규칙은 스타일.md 를 따릅니다.
+   ========================================= */
+
+/* ---------- 1. 색상 변수 ---------- */
+:root {
+  --bg: #04110c;          /* 아주 어두운 초록빛 우주 */
+  --panel: #0b2219;       /* 카드 배경 */
+  --green: #22c55e;       /* 메인 그린 */
+  --green-light: #86efac; /* 밝은 그린 */
+  --line: #1f4d38;        /* 테두리 */
+  --text: #e7f5ee;
+  --muted: #9cc3b0;
+}
+
+/* ---------- 2. 기본 ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Pretendard", "Malgun Gothic", sans-serif;
+  color: var(--text);
+  line-height: 1.7;
+  background-color: var(--bg);
+  /* 별 무늬 */
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 120px 80px, #d1fae5, transparent),
+    radial-gradient(1.5px 1.5px at 200px 150px, #fff, transparent),
+    radial-gradient(1px 1px at 300px 40px, #bbf7d0, transparent),
+    radial-gradient(1px 1px at 380px 190px, #fff, transparent),
+    radial-gradient(ellipse at 80% -10%, rgba(34,197,94,0.25), transparent 60%),
+    radial-gradient(ellipse at 0% 100%, rgba(16,185,129,0.15), transparent 50%);
+  background-size: 400px 220px, 400px 220px, 400px 220px, 400px 220px, 400px 220px, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
+/* ---------- 3. 상단 메뉴 ---------- */
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(4,17,12,0.85);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+}
+header h1 { font-size: 1.3rem; color: var(--green-light); }
+nav a {
+  color: var(--text); text-decoration: none;
+  margin-left: 18px; font-weight: bold;
+}
+nav a:hover { color: var(--green); }
+
+/* ---------- 4. 첫 화면 ---------- */
+.hero {
+  text-align: center;
+  padding: 80px 16px 60px;
+}
+.hero .planet {
+  width: 120px; height: 120px; margin: 0 auto 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--green-light), var(--green) 45%, #065f46 100%);
+  box-shadow: 0 0 60px rgba(34,197,94,0.5);
+  position: relative;
+}
+.hero .planet::after {
+  content: ""; position: absolute;
+  left: -30px; right: -30px; top: 50%; height: 18px;
+  border: 2px solid rgba(134,239,172,0.6);
+  border-radius: 50%;
+  transform: translateY(-50%) rotate(-15deg);
+}
+.hero h2 { font-size: 2.2rem; color: var(--green-light); margin-bottom: 10px; }
+.hero p { color: var(--muted); font-size: 1.1rem; }
+
+/* ---------- 5. 본문 + 사이드바 배치 ---------- */
+.layout {
+  max-width: 1200px; margin: 0 auto; padding: 0 16px 60px;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  align-items: start;
+}
+main h2, aside h2 {
+  color: var(--green); font-size: 1.3rem; margin-bottom: 16px;
+}
+
+/* ---------- 6. 탐구 카드 ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 40px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  transition: transform .2s, border-color .2s;
+}
+.card:hover { transform: translateY(-4px); border-color: var(--green); }
+.card .icon { font-size: 2.2rem; }
+.card h3 { margin: 6px 0; color: var(--green-light); }
+.card p { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- 7. 우주 소식 ---------- */
+.news {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px 22px;
+}
+.news li {
+  list-style: none;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.news li:last-child { border-bottom: none; }
+.news .date { color: var(--green); font-size: 0.85rem; margin-right: 10px; }
+
+/* ---------- 8. 사이드바: 퀴즈 카드 ---------- */
+aside {
+  position: sticky; top: 80px;
+}
+.quiz {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.quiz .num {
+  display: inline-block;
+  background: var(--green); color: var(--bg);
+  font-weight: bold; font-size: 0.8rem;
+  padding: 2px 10px; border-radius: 999px;
+  margin-bottom: 8px;
+}
+.quiz .q { font-weight: bold; margin-bottom: 12px; }
+.quiz .choices { display: grid; gap: 6px; }
+.quiz button {
+  font: inherit; text-align: left;
+  background: transparent; color: var(--text);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 12px; cursor: pointer;
+}
+.quiz button:hover { border-color: var(--green); }
+.quiz button.right { background: var(--green); color: var(--bg); border-color: var(--green); font-weight: bold; }
+.quiz button.wrong { background: #3f1d1d; border-color: #b91c1c; }
+.quiz .result { margin-top: 10px; font-size: 0.9rem; color: var(--green-light); min-height: 1.4em; }
+.score {
+  text-align: center; color: var(--muted); font-size: 0.95rem;
+}
+.score b { color: var(--green-light); }
+
+/* ---------- 9. 바닥글 ---------- */
+footer {
+  border-top: 1px solid var(--line);
+  text-align: center; padding: 22px;
+  color: var(--muted); font-size: 0.9rem;
+}
+
+/* ---------- 10. 휴대폰: 사이드바를 아래로 ---------- */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  aside { position: static; }
+  .hero h2 { font-size: 1.7rem; }
+  nav a { margin-left: 12px; }
+}
+
+/* ---------- 11. 공통 링크 ---------- */
+header h1 a { color: inherit; text-decoration: none; }
+nav a.active { color: var(--green); }
+a.card { display: block; color: inherit; text-decoration: none; }
+.card .more { display: inline-block; margin-top: 8px; color: var(--green); font-size: 0.9rem; font-weight: bold; }
+
+/* ---------- 12. 태양계 페이지 (solar.html) ---------- */
+.page-hero {
+  max-width: 1200px; margin: 0 auto;
+  padding: 48px 16px 24px;
+}
+.back-link { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
+.back-link:hover { color: var(--green); }
+.page-hero h2 { font-size: 2rem; color: var(--green-light); margin: 8px 0 6px; }
+.page-hero p { color: var(--muted); }
+
+/* 행성 순서 띠 */
+.orbit-strip {
+  max-width: 1200px; margin: 0 auto 40px;
+  padding: 20px 16px 8px;
+  display: flex; align-items: center; gap: 22px;
+  overflow-x: auto;
+  border-top: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--line);
+}
+.orbit-strip .p {
+  --s: 20px;
+  flex: 0 0 auto;
+  width: var(--s); height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--green-light), var(--green) 50%, #065f46 100%);
+  position: relative;
+  margin-bottom: 28px;
+}
+.orbit-strip .p span {
+  position: absolute; top: calc(100% + 6px); left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap; font-size: 0.8rem; color: var(--muted);
+}
+.orbit-strip .sun {
+  --s: 80px;
+  box-shadow: 0 0 40px rgba(34,197,94,0.5);
+}
+.orbit-strip .mercury { --s: 10px; }
+.orbit-strip .venus   { --s: 18px; }
+.orbit-strip .earth   { --s: 19px; }
+.orbit-strip .mars    { --s: 12px; }
+.orbit-strip .jupiter { --s: 56px; }
+.orbit-strip .saturn  { --s: 48px; margin-left: 10px; margin-right: 10px; }
+.orbit-strip .uranus  { --s: 30px; }
+.orbit-strip .neptune { --s: 29px; }
+.orbit-strip .saturn::after {
+  content: ""; position: absolute;
+  left: -14px; right: -14px; top: 50%; height: 12px;
+  border: 2px solid rgba(134,239,172,0.6);
+  border-radius: 50%;
+  transform: translateY(-50%) rotate(-15deg);
+}
+
+/* 본문 2·2·1 격자: 1줄 2칸, 2줄 2칸, 3줄 1칸(넓게) */
+.solar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+.solar-grid .wide { grid-column: 1 / -1; }
+
+/* 상자 */
+.box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px;
+  min-width: 0;
+}
+.box p + p { margin-top: 8px; }
+.box b { color: var(--green-light); }
+.box-title { color: var(--green); font-size: 1.15rem; margin-bottom: 10px; }
+.box-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+
+/* 점 목록 */
+.dot-list { list-style: none; display: grid; gap: 8px; }
+.dot-list li { padding-left: 16px; position: relative; font-size: 0.95rem; }
+.dot-list li::before {
+  content: ""; position: absolute; left: 0; top: 0.65em;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--green);
+}
+
+/* 행성 한 줄 */
+.mini {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.mini .order {
+  flex: 0 0 auto;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--green); color: var(--bg);
+  font-weight: bold; font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.mini h4 { color: var(--green-light); }
+.mini p { color: var(--muted); font-size: 0.9rem; }
+
+/* 비교 표 */
+.table-wrap { overflow-x: auto; }
+.compare { width: 100%; border-collapse: collapse; font-size: 0.95rem; white-space: nowrap; }
+.compare th, .compare td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+.compare th { color: var(--green); font-size: 0.85rem; }
+.compare td:first-child { color: var(--green-light); font-weight: bold; }
+.compare tbody tr:hover { background: rgba(34,197,94,0.08); }
+
+/* 중간 화면: 사이드바가 있을 때 칸이 좁으면 한 줄로 */
+/* 지구형 / 목성형 전환 네비게이션 바 */
+.tab-bar {
+  display: flex; gap: 6px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.tab {
+  font: inherit; font-weight: bold;
+  background: transparent; color: var(--muted);
+  border: none; border-bottom: 3px solid transparent;
+  padding: 8px 14px; cursor: pointer;
+  margin-bottom: -1px;
+}
+.tab:hover { color: var(--green-light); }
+.tab.active { color: var(--green-light); border-bottom-color: var(--green); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.mini-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+
+@media (max-width: 1000px) {
+  .solar-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .mini-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- 13. 사이드바 없는 페이지 ---------- */
+.layout.no-sidebar { grid-template-columns: 1fr; }
+
+/* ---------- 14. 누를 수 있는 행성 + 가운데 팝업 ---------- */
+.mini.clickable { cursor: pointer; border-radius: 8px; transition: background .2s; }
+.mini.clickable:hover,
+.mini.clickable:focus-visible { background: rgba(34,197,94,0.1); outline: none; }
+.mini.clickable .more { margin-top: 2px; }
+
+.modal {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,0.7);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.modal[hidden] { display: none; }
+.modal-box {
+  position: relative;
+  width: 100%; max-width: 440px;
+  max-height: 90vh; overflow-y: auto;
+  background: var(--bg);
+  border: 1px solid var(--green);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 0 40px rgba(34,197,94,0.3);
+}
+.modal-box h2 { color: var(--green); font-size: 1.3rem; margin-bottom: 16px; }
+.modal-close {
+  position: absolute; top: 12px; right: 14px;
+  font: inherit; font-size: 1.6rem; line-height: 1;
+  background: transparent; color: var(--muted);
+  border: none; cursor: pointer;
+}
+.modal-close:hover { color: var(--green-light); }
+body.modal-open { overflow: hidden; }
+
+/* ---------- 15. 퀴즈 안내 글 (불러오는 중 / 오류) ---------- */
+.quiz-msg { color: var(--muted); font-size: 0.9rem; padding: 8px 0; }
+.quiz-msg b { color: var(--green-light); }
+
+/* ---------- 16. 팝업 슬라이드형 퀴즈 ---------- */
+.quiz-list [hidden] { display: none !important; }
+
+/* 위쪽 진행 막대 + 점수 */
+.slide-progress {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 14px;
+}
+.slide-dots { display: flex; gap: 6px; flex: 1; }
+.slide-dots i {
+  flex: 1; height: 5px; border-radius: 3px;
+  background: var(--line);
+  transition: background .3s;
+}
+.slide-dots i.done { background: var(--green); }
+.slide-dots i.now  { background: var(--green-light); }
+.quiz-list.slide .score { font-size: 0.85rem; white-space: nowrap; }
+
+/* 한 장씩 오른쪽에서 들어오기 */
+.quiz-list.slide .quiz {
+  margin-bottom: 0;
+  animation: slide-in .3s ease;
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 다음 문제 / 결과 보기 / 다시 풀기 버튼 */
+.quiz .next-btn,
+.slide-end .next-btn {
+  display: block; width: 100%;
+  margin-top: 12px;
+  font: inherit; font-weight: bold; text-align: center;
+  background: var(--green); color: var(--bg);
+  border: none; border-radius: 8px;
+  padding: 10px; cursor: pointer;
+}
+.quiz .next-btn:hover,
+.slide-end .next-btn:hover { background: var(--green-light); }
+
+/* 마지막 결과 화면 */
+.slide-end {
+  text-align: center;
+  padding: 16px 0 4px;
+  animation: slide-in .3s ease;
+}
+.slide-end .big { font-size: 3rem; }
+.slide-end .end-title { font-size: 1.2rem; font-weight: bold; color: var(--green-light); margin-top: 6px; }
+.slide-end .end-sub { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- 18. 오답 풀이 ---------- */
+/* 홈 사이드바: 틀리면 카드 안에 바로 풀이 */
+.quiz .explain {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: rgba(34,197,94,0.08);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+/* 팝업 결과 화면: 틀린 문제 모아 보기 */
+.review {
+  text-align: left;
+  margin-top: 16px;
+  display: grid; gap: 10px;
+}
+.review-title { color: var(--green); font-size: 1.05rem; }
+.review-item {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid #b91c1c;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+}
+.review-item .rq { font-weight: bold; margin-bottom: 6px; }
+.review-item .ra { color: #fca5a5; }
+.review-item .rc { color: var(--green-light); }
+.review-item .rx {
+  margin-top: 8px; padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  color: var(--text);
+}
+
+/* ---------- 19. 태양계 3D 페이지 (solar3d.html) ---------- */
+.space3d {
+  position: relative;
+  height: min(78vh, 760px);
+  min-height: 480px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #020a07;
+  box-shadow: 0 0 40px rgba(34,197,94,0.12);
+}
+.space3d [hidden] { display: none !important; }
+#space-canvas {
+  display: block; width: 100%; height: 100%;
+  cursor: grab; touch-action: none;
+}
+#space-canvas:active { cursor: grabbing; }
+#space-canvas.hovering { cursor: pointer; }
+
+/* 행성 이름표 */
+.space-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.space-label {
+  position: absolute; left: 0; top: 0;
+  pointer-events: auto;
+  font: inherit; font-size: 0.75rem; line-height: 1.4;
+  color: var(--text);
+  background: rgba(4,17,12,0.6);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 1px 9px; cursor: pointer; white-space: nowrap;
+}
+.space-label:hover, .space-label.active { border-color: var(--green); color: var(--green-light); }
+
+/* 위쪽 천체 바로가기 */
+.space-planets {
+  position: absolute; top: 12px; left: 12px; right: 12px;
+  display: flex; gap: 6px; overflow-x: auto;
+  padding-bottom: 4px;
+}
+.space-chip {
+  flex: 0 0 auto;
+  font: inherit; font-size: 0.85rem; font-weight: bold;
+  color: var(--text);
+  background: rgba(4,17,12,0.7); backdrop-filter: blur(4px);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 13px; cursor: pointer;
+}
+.space-chip:hover { border-color: var(--green); }
+.space-chip.active { background: var(--green); color: var(--bg); border-color: var(--green); }
+
+/* 오른쪽 정보창 */
+.space-info {
+  position: absolute; top: 60px; right: 12px;
+  width: 290px; max-width: calc(100% - 24px);
+  max-height: calc(100% - 140px); overflow-y: auto;
+  background: rgba(11,34,25,0.88); backdrop-filter: blur(6px);
+  border: 1px solid var(--line); border-left: 4px solid var(--green);
+  border-radius: 12px;
+  padding: 16px 18px;
+  animation: slide-in .3s ease;
+}
+.space-info-close {
+  position: absolute; top: 8px; right: 10px;
+  font: inherit; font-size: 1.4rem; line-height: 1;
+  background: none; border: none; color: var(--muted); cursor: pointer;
+}
+.space-info-close:hover { color: var(--green-light); }
+.info-type { color: var(--green); font-size: 0.8rem; font-weight: bold; }
+.space-info h3 { color: var(--green-light); font-size: 1.4rem; margin-bottom: 4px; }
+.info-desc { color: var(--text); font-size: 0.9rem; margin-bottom: 10px; }
+.info-facts {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 12px;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--line); padding-top: 10px; margin-bottom: 10px;
+}
+.info-facts dt { color: var(--muted); }
+.info-facts dd { color: var(--text); font-weight: bold; }
+.space-info .more { text-decoration: none; }
+
+/* 아래쪽 조작 막대 */
+.space-controls {
+  position: absolute; left: 12px; right: 12px; bottom: 12px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  background: rgba(4,17,12,0.78); backdrop-filter: blur(6px);
+  border: 1px solid var(--line); border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+}
+.space-btn {
+  font: inherit; font-weight: bold;
+  color: var(--bg); background: var(--green);
+  border: none; border-radius: 8px;
+  padding: 6px 12px; cursor: pointer;
+}
+.space-btn:hover { background: var(--green-light); }
+.space-range { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.space-range input { accent-color: var(--green); width: 130px; }
+.space-range output { color: var(--green-light); min-width: 72px; font-weight: bold; }
+.space-check { display: flex; align-items: center; gap: 5px; color: var(--text); cursor: pointer; }
+.space-check input { accent-color: var(--green); }
+
+/* 불러오는 중 / 오류 */
+.space-loading {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 16px;
+  background: #020a07; color: var(--muted);
+}
+.space-loading.error { color: #fca5a5; }
+
+.space-help { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 12px; }
+.space-note {
+  max-width: 760px; margin: 8px auto 0;
+  text-align: center; color: var(--muted); font-size: 0.82rem;
+}
+
+@media (max-width: 600px) {
+  .space3d { height: 72vh; min-height: 440px; }
+  .space-info {
+    top: auto; bottom: 120px; left: 12px; right: 12px; width: auto;
+    max-height: 45%;
+  }
+  .space-range input { width: 100px; }
+  .space-controls { gap: 6px 12px; padding: 8px 10px; font-size: 0.82rem; }
+}
+
+/* ---------- 17. 화면 효과: 별빛 퍼짐 (data-fx="starburst") ---------- */
+.fx-layer {
+  position: fixed; inset: 0;
+  pointer-events: none;      /* 효과가 클릭을 막지 않게 */
+  z-index: 200;              /* 팝업(100)보다 위 */
+  overflow: hidden;
+}
+
+/* 누른 곳에서 번쩍 */
+.fx-flash {
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at var(--x) var(--y), rgba(134,239,172,0.35), transparent 40%);
+  animation: fx-fade .6s ease-out forwards;
+}
+@keyframes fx-fade { to { opacity: 0; } }
+
+/* 퍼지는 빛의 고리 */
+.fx-ring {
+  position: absolute;
+  width: 20px; height: 20px; margin: -10px 0 0 -10px;
+  border: 2px solid var(--green-light);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--green);
+  opacity: 0.9;
+  animation: fx-ring .8s ease-out forwards;
+}
+@keyframes fx-ring {
+  to { transform: scale(14); opacity: 0; }
+}
+
+/* 흩어지는 별빛 */
+.fx-star {
+  position: absolute;
+  width: var(--size); height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+  animation: fx-star var(--t) cubic-bezier(.2,.7,.3,1) forwards;
+}
+.fx-star.spark {
+  width: auto; height: auto; margin: -0.5em 0 0 -0.4em;
+  background: none; box-shadow: none;
+  color: var(--c); font-size: 1rem; line-height: 1;
+  text-shadow: 0 0 8px var(--c);
+}
+@keyframes fx-star {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  to   { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-layer { display: none; }
+}
+@media (max-width: 860px) {
+  .page-hero h2 { font-size: 1.7rem; }
+}

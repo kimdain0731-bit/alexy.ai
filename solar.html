@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>태양계 · 그린 코스모스</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1><a href="index.html">🪐 그린 코스모스</a></h1>
+    <nav>
+      <a href="index.html">홈</a>
+      <a href="solar.html" class="active">태양계</a>
+      <a href="solar3d.html">태양계 3D</a>
+      <a href="index.html#topics">우주 탐구</a>
+      <a href="index.html#news">우주 소식</a>
+      <a href="index.html#quiz">우주 퀴즈</a>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <a href="index.html" class="back-link">← 홈으로</a>
+    <h2>☀️ 태양계</h2>
+    <p>태양과 그 둘레를 도는 여덟 개의 행성을 만나 봐요. 행성을 누르면 문제가 나와요!</p>
+  </div>
+
+  <!-- 행성 순서 (크기는 대략 비교한 모양이에요) -->
+  <div class="orbit-strip">
+    <div class="p sun"><span>태양</span></div>
+    <div class="p mercury"><span>수성</span></div>
+    <div class="p venus"><span>금성</span></div>
+    <div class="p earth"><span>지구</span></div>
+    <div class="p mars"><span>화성</span></div>
+    <div class="p jupiter"><span>목성</span></div>
+    <div class="p saturn"><span>토성</span></div>
+    <div class="p uranus"><span>천왕성</span></div>
+    <div class="p neptune"><span>해왕성</span></div>
+  </div>
+
+  <!-- 본문 (사이드바 없음) -->
+  <div class="layout no-sidebar">
+
+    <main class="solar-grid">
+
+      <!-- 1줄: 2칸 -->
+      <section class="box">
+        <h3 class="box-title">🌞 태양</h3>
+        <p>태양은 태양계 한가운데 있는 <b>별</b>이에요. 태양계 전체 질량의 <b>약 99.8%</b>를 혼자 차지하고, 표면 온도는 약 5,500°C예요.</p>
+        <p>스스로 빛을 내서 행성들을 밝게 비춰 줘요.</p>
+      </section>
+
+      <section class="box">
+        <h3 class="box-title">🧭 태양계의 식구들</h3>
+        <ul class="dot-list">
+          <li><b>행성 8개</b>: 수성부터 해왕성까지</li>
+          <li><b>왜소행성</b>: 명왕성 등 (2006년부터 행성에서 빠졌어요)</li>
+          <li><b>소행성대</b>: 화성과 목성 사이의 돌 조각 무리</li>
+          <li><b>혜성</b>: 태양에 가까워지면 꼬리가 생기는 얼음 덩어리</li>
+        </ul>
+      </section>
+
+      <!-- 2줄: 네비게이션 바로 지구형 / 목성형 전환 -->
+      <section class="box wide planet-tabs">
+        <nav class="tab-bar">
+          <button class="tab active" data-tab="terrestrial">🪨 지구형 행성</button>
+          <button class="tab" data-tab="jovian">🌀 목성형 행성</button>
+        </nav>
+
+        <div class="tab-panel active" id="terrestrial">
+          <p class="box-desc">작고, 단단한 암석으로 된 땅이 있어요.</p>
+          <div class="mini-grid">
+            <div class="mini clickable" data-modal="quiz-mercury" data-sfx="warp" data-fx="starburst" role="button" tabindex="0">
+              <span class="order">1</span>
+              <div><h4>수성</h4><p>태양에 가장 가깝고 가장 작아요.</p><span class="more">🧩 문제 풀기 →</span></div>
+            </div>
+            <div class="mini clickable" data-modal="quiz-venus" role="button" tabindex="0">
+              <span class="order">2</span>
+              <div><h4>금성</h4><p>두꺼운 구름 때문에 가장 뜨거워요. (약 460°C)</p><span class="more">🧩 문제 풀기 →</span></div>
+            </div>
+            <div class="mini clickable" data-modal="quiz-earth" role="button" tabindex="0">
+              <span class="order">3</span>
+              <div><h4>지구</h4><p>물과 생명이 있는 우리 행성이에요.</p><span class="more">🧩 문제 풀기 →</span></div>
+            </div>
+            <div class="mini clickable" data-modal="quiz-mars" role="button" tabindex="0">
+              <span class="order">4</span>
+              <div><h4>화성</h4><p>흙 속 산화철(녹) 때문에 붉게 보여요.</p><span class="more">🧩 문제 풀기 →</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="jovian">
+          <p class="box-desc">크고, 가스와 얼음으로 되어 있고, 모두 고리가 있어요.</p>
+          <div class="mini-grid">
+            <div class="mini clickable" data-modal="quiz-jupiter" role="button" tabindex="0">
+              <span class="order">5</span>
+              <div><h4>목성</h4><p>가장 큰 행성, 거대한 폭풍 '대적점'이 있어요.</p><span class="more">🧩 문제 풀기 →</span></div>
+            </div>
+            <div class="mini clickable" data-modal="quiz-saturn" role="button" tabindex="0">
+              <span class="order">6</span>
+              <div><h4>토성</h4><p>얼음과 돌 조각으로 된 멋진 고리가 있어요.</p><span class="more">🧩 문제 풀기 →</span></div>
+            </div>
+            <div class="mini clickable" data-modal="quiz-uranus" role="button" tabindex="0">
+              <span class="order">7</span>
+              <div><h4>천왕성</h4><p>옆으로 거의 누운 채 자전해요.</p><span class="more">🧩 문제 풀기 →</span></div>
+            </div>
+            <div class="mini clickable" data-modal="quiz-neptune" role="button" tabindex="0">
+              <span class="order">8</span>
+              <div><h4>해왕성</h4><p>가장 먼 행성, 바람이 가장 세게 불어요.</p><span class="more">🧩 문제 풀기 →</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3줄: 1칸 (넓게) -->
+      <section class="box wide">
+        <h3 class="box-title">📊 행성 한눈에 비교</h3>
+        <p class="box-desc">AU(천문단위)는 태양과 지구 사이의 거리(약 1억 5천만 km)를 1로 정한 단위예요.</p>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead>
+              <tr><th>행성</th><th>태양에서 거리</th><th>공전 기간</th><th>위성 수</th><th>종류</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>수성</td><td>약 0.4 AU</td><td>약 88일</td><td>0개</td><td>지구형</td></tr>
+              <tr><td>금성</td><td>약 0.7 AU</td><td>약 225일</td><td>0개</td><td>지구형</td></tr>
+              <tr><td>지구</td><td>1 AU</td><td>약 365일</td><td>1개</td><td>지구형</td></tr>
+              <tr><td>화성</td><td>약 1.5 AU</td><td>약 687일</td><td>2개</td><td>지구형</td></tr>
+              <tr><td>목성</td><td>약 5.2 AU</td><td>약 12년</td><td>90개 이상</td><td>목성형</td></tr>
+              <tr><td>토성</td><td>약 9.5 AU</td><td>약 29년</td><td>100개 이상</td><td>목성형</td></tr>
+              <tr><td>천왕성</td><td>약 19 AU</td><td>약 84년</td><td>20개 이상</td><td>목성형</td></tr>
+              <tr><td>해왕성</td><td>약 30 AU</td><td>약 165년</td><td>10개 이상</td><td>목성형</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- =========================================
+       가운데 팝업: 행성별 문제
+       행성 줄의 data-modal 과 팝업 id 가 같아야 열려요.
+       ========================================= -->
+
+  <!-- 수성 -->
+  <div class="modal" id="quiz-mercury" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="t-mercury">
+      <button class="modal-close" aria-label="닫기">×</button>
+      <h2 id="t-mercury">🧩 수성 문제</h2>
+      <div class="quiz-list" data-quiz="수성"><p class="quiz-msg">문제를 불러오는 중…</p></div>
+    </div>
+  </div>
+
+  <!-- 금성 -->
+  <div class="modal" id="quiz-venus" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="t-venus">
+      <button class="modal-close" aria-label="닫기">×</button>
+      <h2 id="t-venus">🧩 금성 문제</h2>
+      <div class="quiz-list" data-quiz="금성"><p class="quiz-msg">문제를 불러오는 중…</p></div>
+    </div>
+  </div>
+
+  <!-- 지구 -->
+  <div class="modal" id="quiz-earth" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="t-earth">
+      <button class="modal-close" aria-label="닫기">×</button>
+      <h2 id="t-earth">🧩 지구 문제</h2>
+      <div class="quiz-list" data-quiz="지구"><p class="quiz-msg">문제를 불러오는 중…</p></div>
+    </div>
+  </div>
+
+  <!-- 화성 -->
+  <div class="modal" id="quiz-mars" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="t-mars">
+      <button class="modal-close" aria-label="닫기">×</button>
+      <h2 id="t-mars">🧩 화성 문제</h2>
+      <div class="quiz-list" data-quiz="화성"><p class="quiz-msg">문제를 불러오는 중…</p></div>
+    </div>
+  </div>
+
+  <!-- 목성 -->
+  <div class="modal" id="quiz-jupiter" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="t-jupiter">
+      <button class="modal-close" aria-label="닫기">×</button>
+      <h2 id="t-jupiter">🧩 목성 문제</h2>
+      <div class="quiz-list" data-quiz="목성"><p class="quiz-msg">문제를 불러오는 중…</p></div>
+    </div>
+  </div>
+
+  <!-- 토성 -->
+  <div class="modal" id="quiz-saturn" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="t-saturn">
+      <button class="modal-close" aria-label="닫기">×</button>
+      <h2 id="t-saturn">🧩 토성 문제</h2>
+      <div class="quiz-list" data-quiz="토성"><p class="quiz-msg">문제를 불러오는 중…</p></div>
+    </div>
+  </div>
+
+  <!-- 천왕성 -->
+  <div class="modal" id="quiz-uranus" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="t-uranus">
+      <button class="modal-close" aria-label="닫기">×</button>
+      <h2 id="t-uranus">🧩 천왕성 문제</h2>
+      <div class="quiz-list" data-quiz="천왕성"><p class="quiz-msg">문제를 불러오는 중…</p></div>
+    </div>
+  </div>
+
+  <!-- 해왕성 -->
+  <div class="modal" id="quiz-neptune" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="t-neptune">
+      <button class="modal-close" aria-label="닫기">×</button>
+      <h2 id="t-neptune">🧩 해왕성 문제</h2>
+      <div class="quiz-list" data-quiz="해왕성"><p class="quiz-msg">문제를 불러오는 중…</p></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 그린 코스모스 · 우주과학 탐구 홈페이지</p>
+  </footer>
+
+  <script src="data/quiz.js"></script>
+  <script src="js/script.js"></script>
+
+</body>
+</html>

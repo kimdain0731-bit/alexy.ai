@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>태양계 3D · 그린 코스모스</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1><a href="index.html">🪐 그린 코스모스</a></h1>
+    <nav>
+      <a href="index.html">홈</a>
+      <a href="solar.html">태양계</a>
+      <a href="solar3d.html" class="active">태양계 3D</a>
+      <a href="index.html#topics">우주 탐구</a>
+      <a href="index.html#news">우주 소식</a>
+      <a href="index.html#quiz">우주 퀴즈</a>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <a href="index.html" class="back-link">← 홈으로</a>
+    <h2>🌐 태양계 3D</h2>
+    <p>마우스로 우주를 돌려 보고, 행성을 눌러 가까이 날아가 보세요.</p>
+  </div>
+
+  <div class="layout no-sidebar">
+    <main>
+
+      <!-- 3D 우주 화면 -->
+      <div class="space3d" id="space3d">
+        <canvas id="space-canvas" aria-label="3D 태양계 화면"></canvas>
+
+        <!-- 행성 이름표 (자동으로 따라다녀요) -->
+        <div class="space-labels" id="space-labels"></div>
+
+        <!-- 위쪽: 천체 바로가기 -->
+        <div class="space-planets">
+          <button class="space-chip" data-body="sun">☀️ 태양</button>
+          <button class="space-chip" data-body="mercury">수성</button>
+          <button class="space-chip" data-body="venus">금성</button>
+          <button class="space-chip" data-body="earth">지구</button>
+          <button class="space-chip" data-body="mars">화성</button>
+          <button class="space-chip" data-body="jupiter">목성</button>
+          <button class="space-chip" data-body="saturn">토성</button>
+          <button class="space-chip" data-body="uranus">천왕성</button>
+          <button class="space-chip" data-body="neptune">해왕성</button>
+        </div>
+
+        <!-- 오른쪽: 선택한 천체 정보 -->
+        <div class="space-info" id="space-info" hidden>
+          <button class="space-info-close" id="info-close" aria-label="닫기">×</button>
+          <p class="info-type" id="info-type"></p>
+          <h3 id="info-name"></h3>
+          <p class="info-desc" id="info-desc"></p>
+          <dl class="info-facts" id="info-facts"></dl>
+          <a class="more" href="solar.html">태양계 페이지에서 더 알아보기 →</a>
+        </div>
+
+        <!-- 아래쪽: 조작 막대 -->
+        <div class="space-controls">
+          <button class="space-btn" id="btn-play">⏸ 멈춤</button>
+          <label class="space-range">
+            시간 속도
+            <input type="range" id="speed" min="0" max="60" step="1" value="8">
+            <output id="speed-out">1초 = 8일</output>
+          </label>
+          <label class="space-check"><input type="checkbox" id="toggle-orbits" checked> 궤도</label>
+          <label class="space-check"><input type="checkbox" id="toggle-labels" checked> 이름</label>
+          <button class="space-btn" id="btn-reset">🔭 전체 보기</button>
+        </div>
+
+        <!-- 불러오는 중 / 오류 안내 -->
+        <div class="space-loading" id="space-loading">🪐 우주를 불러오는 중…</div>
+      </div>
+
+      <p class="space-help">🖱️ 끌기: 돌려 보기 · 휠: 확대/축소 · 오른쪽 끌기: 옮기기 · 행성 누르기: 따라가기</p>
+      <p class="space-note">실제 크기와 거리 그대로 줄이면 행성이 점처럼 작아져서 보이지 않아요. 그래서 크기와 거리는 보기 좋게 줄였고, 공전 빠르기의 비율은 실제와 같게 맞췄어요.</p>
+
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2026 그린 코스모스 · 우주과학 탐구 홈페이지</p>
+  </footer>
+
+  <!-- Three.js (인터넷 필요) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  <!-- 3D 태양계 -->
+  <script src="js/solar3d.js"></script>
+
+</body>
+</html>
